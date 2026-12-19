@@ -1,0 +1,13 @@
+<repo>/e7_qwen/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+loaded mlx-community/Qwen3-8B-4bit in 0s; eos ids suppressed: [151643, 151645]; peak mem 4.61 GB
+9 texts to do (0 cached)
+1/9 e7|plain|H0|T0.7|k100|m30|s0|p0|L50 1.9s (39 ms/token, watermark part 0.00 ms/token) peak 4.80 GB elapsed 3s
+2/9 e7|none|H4|T0.7|k100|m30|s0|p0|L50 1.7s (33 ms/token, watermark part 0.07 ms/token) peak 4.80 GB elapsed 5s
+3/9 e7|mask|H4|T0.7|k100|m30|s0|p0|L50 1.7s (33 ms/token, watermark part 0.07 ms/token) peak 4.80 GB elapsed 7s
+4/9 e7|plain|H0|T0.7|k100|m30|s0|p1|L50 1.7s (33 ms/token, watermark part 0.00 ms/token) peak 4.81 GB elapsed 9s
+5/9 e7|none|H4|T0.7|k100|m30|s0|p1|L50 1.7s (33 ms/token, watermark part 0.07 ms/token) peak 4.81 GB elapsed 11s
+6/9 e7|mask|H4|T0.7|k100|m30|s0|p1|L50 1.7s (33 ms/token, watermark part 0.07 ms/token) peak 4.81 GB elapsed 13s
+7/9 e7|plain|H0|T0.7|k100|m30|s0|p2|L50 1.6s (33 ms/token, watermark part 0.00 ms/token) peak 4.81 GB elapsed 15s
+8/9 e7|none|H4|T0.7|k100|m30|s0|p2|L50 1.6s (33 ms/token, watermark part 0.07 ms/token) peak 4.81 GB elapsed 16s
+9/9 e7|mask|H4|T0.7|k100|m30|s0|p2|L50 1.6s (33 ms/token, watermark part 0.07 ms/token) peak 4.81 GB elapsed 18s

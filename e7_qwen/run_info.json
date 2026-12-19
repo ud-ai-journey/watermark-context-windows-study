@@ -1,0 +1,17 @@
+{
+ "model_repo_id": "mlx-community/Qwen3-8B-4bit",
+ "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+ "quantization": "4-bit, group size 64 (from config.json)",
+ "weights_sha256": "f2d29621aab300336ad645567ff38c42aac755513006ef4e8a579cf7ef5256d8 (matches the Hugging Face LFS oid)",
+ "mlx": "0.29.3",
+ "mlx_lm": "0.29.1",
+ "python": "3.9.6 (mlx-lm 0.29.1 / mlx 0.29.3 pinned because current mlx-lm needs Python >= 3.11)",
+ "chip": "Apple M6",
+ "ram_gb": 24,
+ "peak_gpu_memory_gb_reported_by_mlx": 5.22,
+ "generation_total_seconds_360_texts": 2663,
+ "ms_per_token_end_to_end": 33,
+ "watermark_ms_per_token_top100_support": "0.04-0.07 (full 151,936-token vocabulary would be about 13 ms; shortcut verified exact in test_e7.py)",
+ "pipeline": "logits/T -> EOS ids {151643,151645} suppressed -> top-k=100 -> float64 softmax -> closed-form tournament (m=30) on the 100-token support -> sample; raw prompts, no chat template; first 10 of the 50 project prompts; seeds 0-2; T=0.7; 200 new tokens",
+ "detector": "plain-mean only (no Bayesian); modes: pair for none, ctx for mask"
+}

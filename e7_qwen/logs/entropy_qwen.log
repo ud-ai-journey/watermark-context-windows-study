@@ -1,0 +1,9 @@
+<repo>/e7_qwen/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+0 e7|plain|H0|T0.7|k100|m30|s0|p0|L200 0.705
+60 e7|plain|H0|T0.7|k100|m30|s0|p5|L200 0.516
+120 e7|plain|H0|T0.7|k100|m30|s1|p0|L200 0.509
+180 e7|plain|H0|T0.7|k100|m30|s1|p5|L200 0.824
+240 e7|plain|H0|T0.7|k100|m30|s2|p0|L200 0.453
+300 e7|plain|H0|T0.7|k100|m30|s2|p5|L200 0.703
+done 360

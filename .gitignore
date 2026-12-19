@@ -1,0 +1,30 @@
+# virtual environments
+.venv/
+venv/
+env/
+# python caches
+__pycache__/
+*.pyc
+# model weights and caches
+hf_cache/
+model/
+e7_qwen/model/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.onnx
+# secrets and local config
+.env
+.env.*
+*.pem
+*.key
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+# the two public-domain texts used for the false-positive check are fetched by the user
+human/
+# paper files are added separately, later
+paper/

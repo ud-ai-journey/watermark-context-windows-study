@@ -1,0 +1,36 @@
+<repo>/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+done hf_masked 1
+done hf_masked 2
+done hf_masked 4
+done hf_masked 8
+done hf_unmasked 1
+done hf_unmasked 2
+done hf_unmasked 4
+done hf_unmasked 8
+# HF SynthID-Text vs our implementation (T=1.0, 200 tokens, m=30, n=150 texts per row; FPR/AUROC from HF-generated unwatermarked texts (same generate() path, no watermark config) scored with HF g-values)
+
+Our rows are copied from e5/results.json: `mask` ~ HF masked, `none` ~ HF unmasked (history size 1). The g-value generators differ (HF: 65536-entry sampling table; ours: splitmix64 hash), so z-scores are comparable only qualitatively.
+
+HF unwatermarked baseline (same generate() path): distinct-4 0.993 [0.987, 0.997], loop rate 0.000, geo PPL 48.96 [44.72, 54.04] (ours: 0.995 / 0.000 / 47.92)
+
+| system | H | distinct-4 | loop rate | geo PPL | scored pos @200 | TPR@20 | TPR@100 | TPR@200 | FPR@20 | FPR@200 | AUROC@200 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hf_masked | 1 | 0.994 [0.991, 0.996] | 0.000 | 42.54 [38.48, 46.40] | 137 [136, 139] | 1.00 | 1.00 | 1.00 | 0.013 | 0.007 | 1.000 |
+| ours (mask) | 1 | 0.996 [0.995, 0.997] | 0.000 | 47.88 [44.21, 51.94] | 139 [137, 140] | - | 1.00 | 1.00 | - | 0.000 | 1.000* |
+| hf_masked | 2 | 0.994 [0.991, 0.997] | 0.000 | 50.00 [44.97, 55.89] | 189 [188, 190] | 1.00 | 1.00 | 1.00 | 0.027 | 0.007 | 1.000 |
+| ours (mask) | 2 | 0.996 [0.994, 0.997] | 0.000 | 46.08 [42.97, 49.79] | 189 [188, 189] | - | 1.00 | 1.00 | - | 0.000 | 1.000* |
+| hf_masked | 4 | 0.994 [0.991, 0.997] | 0.000 | 49.46 [46.31, 53.18] | 195 [194, 195] | 0.99 | 1.00 | 1.00 | 0.000 | 0.020 | 1.000 |
+| ours (mask) | 4 | 0.995 [0.991, 0.997] | 0.000 | 48.31 [44.69, 52.20] | 195 [194, 195] | - | 1.00 | 1.00 | - | 0.013 | 1.000* |
+| hf_masked | 8 | 0.993 [0.987, 0.997] | 0.000 | 48.75 [44.54, 53.59] | 191 [190, 192] | 0.99 | 1.00 | 1.00 | 0.000 | 0.000 | 1.000 |
+| ours (mask) | 8 | 0.996 [0.994, 0.998] | 0.000 | 46.55 [42.12, 51.80] | 192 [192, 192] | - | 1.00 | 1.00 | - | 0.020 | 1.000* |
+| hf_unmasked | 1 | 0.382 [0.338, 0.424] | 0.707 | 4.63 [3.97, 5.38] | 67 [60, 75] | 1.00 | 1.00 | 1.00 | 0.007 | 0.007 | 1.000 |
+| ours (none) | 1 | 0.351 [0.316, 0.385] | 0.793 | 4.13 [3.61, 4.73] | 63 [57, 69] | - | 1.00 | 1.00 | - | 0.000 | 1.000* |
+| hf_unmasked | 2 | 0.715 [0.663, 0.765] | 0.253 | 16.99 [13.97, 20.65] | 139 [129, 149] | 1.00 | 1.00 | 1.00 | 0.027 | 0.013 | 1.000 |
+| ours (none) | 2 | 0.725 [0.685, 0.765] | 0.220 | 18.15 [14.97, 22.42] | 141 [133, 149] | - | 1.00 | 1.00 | - | 0.000 | 1.000* |
+| hf_unmasked | 4 | 0.950 [0.929, 0.971] | 0.047 | 41.86 [38.07, 46.07] | 187 [182, 191] | 0.99 | 1.00 | 1.00 | 0.000 | 0.027 | 1.000 |
+| ours (none) | 4 | 0.956 [0.935, 0.977] | 0.033 | 42.79 [38.48, 47.82] | 188 [184, 192] | - | 1.00 | 1.00 | - | 0.013 | 1.000* |
+| hf_unmasked | 8 | 0.986 [0.975, 0.995] | 0.007 | 47.68 [42.99, 53.26] | 190 [188, 192] | 0.99 | 1.00 | 1.00 | 0.000 | 0.000 | 1.000 |
+| ours (none) | 8 | 0.991 [0.983, 0.997] | 0.007 | 50.47 [46.13, 55.60] | 191 [189, 192] | - | 1.00 | 1.00 | - | 0.020 | 1.000* |
+
+*our AUROC column is at 100 tokens (from E5); TPR@20 not shown for our rows here (see e5/exploratory_short.md).

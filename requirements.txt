@@ -1,0 +1,4 @@
+# GPT-2 experiments, tests, Hugging Face comparison (Python 3.9.6 was used)
+numpy==2.0.2
+torch==2.8.0
+transformers==4.57.6

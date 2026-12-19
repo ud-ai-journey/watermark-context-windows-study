@@ -1,0 +1,35 @@
+done hf_masked 1
+done hf_masked 2
+done hf_masked 4
+done hf_masked 8
+done hf_unmasked 1
+done hf_unmasked 2
+done hf_unmasked 4
+done hf_unmasked 8
+# HF SynthID-Text vs our implementation (T=0.7, 200 tokens, m=30, n=150 texts per row; FPR/AUROC from HF-generated unwatermarked texts (same generate() path, no watermark config) scored with HF g-values)
+
+Our rows are copied from e5/results.json: `mask` ~ HF masked, `none` ~ HF unmasked (history size 1). The g-value generators differ (HF: 65536-entry sampling table; ours: splitmix64 hash), so z-scores are comparable only qualitatively.
+
+HF unwatermarked baseline (same generate() path): distinct-4 0.884 [0.856, 0.911], loop rate 0.033, geo PPL 6.11 [5.69, 6.55] (ours: 0.891 / 0.040 / 6.50)
+
+| system | H | distinct-4 | loop rate | geo PPL | scored pos @200 | TPR@20 | TPR@100 | TPR@200 | FPR@20 | FPR@200 | AUROC@200 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hf_masked | 1 | 0.886 [0.861, 0.908] | 0.033 | 6.25 [5.84, 6.65] | 92 [88, 96] | 0.93 | 1.00 | 1.00 | 0.020 | 0.007 | 1.000 |
+| ours (mask) | 1 | 0.887 [0.859, 0.913] | 0.040 | 6.37 [5.90, 6.82] | 94 [90, 98] | - | 0.99 | 0.99 | - | 0.007 | 0.999* |
+| hf_masked | 2 | 0.910 [0.885, 0.931] | 0.033 | 6.56 [6.19, 6.97] | 153 [147, 158] | 0.97 | 0.99 | 1.00 | 0.007 | 0.007 | 1.000 |
+| ours (mask) | 2 | 0.893 [0.868, 0.916] | 0.033 | 6.24 [5.81, 6.69] | 150 [145, 154] | - | 1.00 | 1.00 | - | 0.000 | 1.000* |
+| hf_masked | 4 | 0.881 [0.852, 0.906] | 0.047 | 6.39 [5.93, 6.86] | 173 [167, 178] | 0.91 | 1.00 | 1.00 | 0.007 | 0.007 | 1.000 |
+| ours (mask) | 4 | 0.892 [0.864, 0.916] | 0.040 | 6.38 [5.99, 6.77] | 175 [170, 180] | - | 1.00 | 1.00 | - | 0.007 | 1.000* |
+| hf_masked | 8 | 0.896 [0.868, 0.919] | 0.027 | 6.36 [5.92, 6.77] | 182 [178, 186] | 0.83 | 1.00 | 1.00 | 0.000 | 0.007 | 1.000 |
+| ours (mask) | 8 | 0.882 [0.851, 0.908] | 0.040 | 6.12 [5.70, 6.58] | 180 [175, 184] | - | 1.00 | 1.00 | - | 0.007 | 1.000* |
+| hf_unmasked | 1 | 0.288 [0.253, 0.324] | 0.827 | 2.09 [1.94, 2.25] | 49 [43, 55] | 0.95 | 0.98 | 0.98 | 0.013 | 0.000 | 0.997 |
+| ours (none) | 1 | 0.234 [0.210, 0.258] | 0.960 | 1.88 [1.79, 1.97] | 41 [37, 45] | - | 1.00 | 1.00 | - | 0.000 | 1.000* |
+| hf_unmasked | 2 | 0.392 [0.352, 0.431] | 0.700 | 2.64 [2.42, 2.85] | 75 [67, 83] | 0.97 | 0.99 | 0.99 | 0.007 | 0.000 | 1.000 |
+| ours (none) | 2 | 0.388 [0.347, 0.431] | 0.713 | 2.44 [2.25, 2.64] | 74 [66, 82] | - | 0.97 | 0.97 | - | 0.000 | 0.996* |
+| hf_unmasked | 4 | 0.626 [0.581, 0.668] | 0.380 | 4.04 [3.68, 4.44] | 125 [116, 133] | 0.91 | 0.99 | 0.99 | 0.007 | 0.013 | 1.000 |
+| ours (none) | 4 | 0.616 [0.567, 0.667] | 0.407 | 3.88 [3.56, 4.26] | 122 [113, 132] | - | 1.00 | 1.00 | - | 0.007 | 1.000* |
+| hf_unmasked | 8 | 0.839 [0.798, 0.876] | 0.127 | 5.75 [5.27, 6.22] | 169 [161, 176] | 0.83 | 0.99 | 0.99 | 0.000 | 0.007 | 0.999 |
+| ours (none) | 8 | 0.818 [0.777, 0.858] | 0.140 | 5.45 [5.00, 5.95] | 165 [157, 172] | - | 0.99 | 0.99 | - | 0.007 | 0.999* |
+
+*our AUROC column is at 100 tokens (from E5); TPR@20 not shown for our rows here (see e5/exploratory_short.md).
+.venv/bin/python -W ignore hf_compare.py --analyze  144.29s user 1.87s system 144% cpu 1:40.95 total
