@@ -1,16 +1,18 @@
 Independent reimplementation of tournament-sampling text watermarking, with experiments on repetition, detection and false positives. Not affiliated with or endorsed by Google DeepMind.
 
-**Author:** Boya Uday Kumar, Independent researcher, Hyderabad, India, hello@udayboya.com, udayboya.com
+**Authors:** Boya Uday Kumar (Independent researcher, Hyderabad, India, hello@udayboya.com, udayboya.com) and Chilamkuri Srikanth Reddy
 
 ## What this repository is
 Code, prompts, cached generations, result tables and run logs for a small controlled study of the N=2 tournament-sampling watermark used by SynthID-Text (Dathathri et al., Nature 634, 2024). It contains:
 - `synthid.py`: a from-scratch implementation (closed-form tournament sampling, a non-cryptographic splitmix64-style hash, a plain-mean detector with a normal-approximation z-score, and several repeated-context policies: `none`, `mask`, `counts`, `ngram`, plus a fresh-key control).
 - Experiments on GPT-2 small (T=0.7 and T=1.0), a comparison with the Hugging Face `transformers` SynthID-Text implementation, a false-positive check on two public-domain books, and one small-n experiment on Qwen3-8B (4-bit, MLX).
 
-**It is not Google's code and was not compared with it.** Limitations: small models only, a plain-mean detector (no Bayesian detector), perplexity scored by the generating model, no paraphrase attacks, and 30 texts per cell in the Qwen experiment. The experiments were designed, run and written up by an AI system (Claude, Anthropic) working under the author's direction.
+**It is not Google's code and was not compared with it.** Limitations: small models only, a plain-mean detector (no Bayesian detector), perplexity scored by the generating model, no paraphrase attacks, and 30 texts per cell in the Qwen experiment. The experiments were designed, run and written up by an AI system (Claude, Anthropic) working under Boya Uday Kumar's direction.
 
 ## Paper
-The accompanying paper is not included yet. It will be added here, and the arXiv link will be added when it is posted. See `LICENSE-paper` for its intended licence (CC BY 4.0).
+Boya Uday Kumar and Chilamkuri Srikanth Reddy (2026). *Context Windows, Repetition and Detectability in Tournament-Sampling Watermarks: A Small Controlled Study.* Zenodo. https://doi.org/10.5281/zenodo.25777640
+
+It is a preprint and has not been peer reviewed. Its text is licensed CC BY 4.0 (see `LICENSE-paper`); the PDF is on Zenodo, not in this repository.
 
 ## Licence
 Code: MIT (see `LICENSE`).
